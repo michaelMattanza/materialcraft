@@ -7,6 +7,8 @@ pub(crate) mod canvas_focus;
 mod context_menu;
 pub(crate) mod frame_hit;
 #[cfg(test)]
+mod find_tests;
+#[cfg(test)]
 mod frames;
 #[cfg(test)]
 mod function_search_tests;
@@ -34,6 +36,7 @@ use graph_drag::GraphDrag;
 pub use graph_view::GraphView;
 pub use library_drag::LibraryDrag;
 pub use navigation::{add_entry_in_view, add_node_near_selection};
+pub(crate) use navigation::reveal;
 use node_search::NodeSearch;
 pub use node_style::{NODE_W, header_color, node_label, node_rect, port_color, shows_preview};
 pub use port_hit::PortHit;

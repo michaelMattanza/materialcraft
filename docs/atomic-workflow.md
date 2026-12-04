@@ -115,7 +115,8 @@ The graph context menu offers a flat Add node list, annotations, output views, t
 saving, clipboard actions, navigation pins and selection actions. Paste and Duplicate retain
 incoming links within their source graph; their “without link” variants retain only wires
 between copied nodes. F5 clears thumbnails; Compute nodes thumbnails restores them. F2 and
-Shift+F2 cycle through navigation pins. Pin names, positions and order persist as native SBS
+Shift+F2 cycle through navigation pins. Ctrl+F (Find in graphs) finds nodes, frames, comments and pins
+by text in every graph of every open package; Enter opens the match, selects it and centres it. Pin names, positions and order persist as native SBS
 canvas objects in both Graph and Function Graph files.
 
 
