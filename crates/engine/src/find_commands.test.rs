@@ -14,7 +14,12 @@ fn second_package(session: &mut Session) -> (u64, usize, NodeId) {
     run(session, "graph.node.rename", json!({"id": node.0, "label": "Rusty bolts"}));
     let graph = session.graph().unwrap_or_else(|error| panic!("{error}"));
     let comment_id = graph.next_id;
-    session.graph_mut().unwrap_or_else(|error| panic!("{error}")).comments.push(Comment { id: comment_id, text: "Tweak\nthe rust mask later".into(), pos: [0.0; 2], size: [10.0; 2] });
+    session.graph_mut().unwrap_or_else(|error| panic!("{error}")).comments.push(Comment {
+        id: comment_id,
+        text: "Tweak\nthe rust mask later".into(),
+        pos: [0.0; 2],
+        size: [10.0; 2],
+    });
     (session.document_id, session.graph, node)
 }
 

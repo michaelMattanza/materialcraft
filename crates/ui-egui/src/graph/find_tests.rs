@@ -16,7 +16,8 @@ fn find_by_keyboard_reveals_a_node_in_another_graph() {
     let mut frames = Frames::new(new_session());
     frames.app.run("file.new", json!({"template": "empty", "name": "Elsewhere"}));
     let graph = frames.app.session.graph;
-    let needle = NodeId(frames.app.run("graph.node.add", json!({"def": "levels", "at": [4000, 3000]})).and_then(|added| added["id"].as_u64()).unwrap_or_default());
+    let needle =
+        NodeId(frames.app.run("graph.node.add", json!({"def": "levels", "at": [4000, 3000]})).and_then(|added| added["id"].as_u64()).unwrap_or_default());
     frames.app.run("graph.node.rename", json!({"id": needle.0, "label": "Needle"}));
     // Framing the whole graph would leave the needle off centre
     frames.app.run("graph.node.add", json!({"def": "levels", "at": [-4000, -3000]}));

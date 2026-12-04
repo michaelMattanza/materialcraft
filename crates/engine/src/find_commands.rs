@@ -72,7 +72,8 @@ fn node_type(node: &Node) -> String {
 fn items(graph: &Graph) -> Vec<Item> {
     let nodes = graph.nodes.iter().map(|node| Item { kind: "node", id: node.id.0, label: node_display_label(node), detail: node_type(node) });
     let frames = graph.frames.iter().map(|frame| Item { kind: "frame", id: frame.id, label: frame.title.clone(), detail: frame.description.clone() });
-    let comments = graph.comments.iter().map(|comment| Item { kind: "comment", id: comment.id, label: first_line(&comment.text), detail: comment.text.clone() });
+    let comments =
+        graph.comments.iter().map(|comment| Item { kind: "comment", id: comment.id, label: first_line(&comment.text), detail: comment.text.clone() });
     let pins = graph.pins.iter().map(|pin| Item { kind: "pin", id: pin.id, label: pin.name.clone(), detail: String::new() });
     nodes.chain(frames).chain(comments).chain(pins).collect()
 }

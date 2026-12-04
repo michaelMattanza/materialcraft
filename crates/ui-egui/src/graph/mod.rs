@@ -5,9 +5,9 @@ pub(crate) mod annotation_input;
 pub(crate) mod canvas;
 pub(crate) mod canvas_focus;
 mod context_menu;
-pub(crate) mod frame_hit;
 #[cfg(test)]
 mod find_tests;
+pub(crate) mod frame_hit;
 #[cfg(test)]
 mod frames;
 #[cfg(test)]
@@ -22,14 +22,14 @@ mod interaction_tests;
 mod library_drag;
 #[cfg(test)]
 mod modality_tests;
-#[cfg(test)]
-mod scroll_tests;
 pub(crate) mod node_card;
 mod node_layout;
 mod node_search;
 pub(crate) mod node_selection;
 pub(crate) mod port_hit;
 pub(crate) mod port_label;
+#[cfg(test)]
+mod scroll_tests;
 pub(crate) mod subgraph_navigation;
 
 pub use canvas::show;
@@ -37,8 +37,8 @@ pub(crate) use graph_camera::GraphCamera;
 use graph_drag::GraphDrag;
 pub use graph_view::GraphView;
 pub use library_drag::LibraryDrag;
-pub use navigation::{add_entry_in_view, add_node_near_selection};
 pub(crate) use navigation::reveal;
+pub use navigation::{add_entry_in_view, add_node_near_selection};
 use node_search::NodeSearch;
 pub use node_style::{NODE_W, header_color, node_label, node_rect, port_color, shows_preview};
 pub use port_hit::PortHit;

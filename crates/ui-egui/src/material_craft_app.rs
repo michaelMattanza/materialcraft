@@ -369,7 +369,10 @@ impl MaterialCraftApp {
     pub(crate) fn close_subgraph_after(&mut self, command: &str) {
         if command.starts_with("file.new")
             || command.starts_with("package.")
-            || matches!(command, "file.open" | "file.reload" | "graph.open" | "graph.reveal" | "graph.delete" | "graph.duplicate" | "folder.remove" | "explorer.paste")
+            || matches!(
+                command,
+                "file.open" | "file.reload" | "graph.open" | "graph.reveal" | "graph.delete" | "graph.duplicate" | "folder.remove" | "explorer.paste"
+            )
         {
             self.graph.inspected_node = None;
             self.inspected_graph = None;

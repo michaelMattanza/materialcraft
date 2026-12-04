@@ -120,7 +120,11 @@ fn item_rect(app: &MaterialCraftApp, kind: &str, id: u64) -> Option<Rect> {
             let (inputs, outputs) = materialcraft_engine::eval::ports(&app.session.pkg, graph, node);
             Some(node_rect(node, inputs.len(), outputs.len(), app.ui.prefs.thumbnails && shows_preview(&outputs)))
         }
-        "frame" => graph.frames.iter().find(|frame| frame.id == id).map(|frame| Rect::from_min_size(pos2(frame.rect[0], frame.rect[1]), vec2(frame.rect[2], frame.rect[3]))),
+        "frame" => graph
+            .frames
+            .iter()
+            .find(|frame| frame.id == id)
+            .map(|frame| Rect::from_min_size(pos2(frame.rect[0], frame.rect[1]), vec2(frame.rect[2], frame.rect[3]))),
         "comment" => graph.comments.iter().find(|comment| comment.id == id).map(|comment| Rect::from_min_size(comment.pos.into(), comment.size.into())),
         "pin" => graph.pins.iter().find(|pin| pin.id == id).map(|pin| Rect::from_center_size(pin.pos.into(), Vec2::ZERO)),
         _ => None,

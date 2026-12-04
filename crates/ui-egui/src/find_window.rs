@@ -93,9 +93,8 @@ pub(crate) fn show(app: &mut MaterialCraftApp, ctx: &egui::Context) {
                 let pressed = |key| !blocked && input.key_pressed(key);
                 (pressed(Key::ArrowUp), pressed(Key::ArrowDown), pressed(Key::Enter))
             });
-            let field = ui.add(
-                egui::TextEdit::singleline(&mut find.text).hint_text(tr("Find nodes, frames, comments and pins...")).desired_width(f32::INFINITY),
-            );
+            let field =
+                ui.add(egui::TextEdit::singleline(&mut find.text).hint_text(tr("Find nodes, frames, comments and pins...")).desired_width(f32::INFINITY));
             crate::widgets::name(&field, egui::Role::SearchInput, tr("Find in graphs"));
             if find.focus && !blocked {
                 field.request_focus();
@@ -142,11 +141,11 @@ pub(crate) fn show(app: &mut MaterialCraftApp, ctx: &egui::Context) {
             });
         });
 
-    if let Some(found) = pick.filter(|_| !blocked) {
-        if crate::graph::reveal(app, &found) {
-            crate::framework::focus_canvas(ctx);
-            return;
-        }
+    if let Some(found) = pick.filter(|_| !blocked)
+        && crate::graph::reveal(app, &found)
+    {
+        crate::framework::focus_canvas(ctx);
+        return;
     }
     if !open || close {
         crate::framework::focus_canvas(ctx);
