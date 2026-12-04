@@ -22,6 +22,8 @@ mod interaction_tests;
 mod library_drag;
 #[cfg(test)]
 mod modality_tests;
+#[cfg(test)]
+mod scroll_tests;
 pub(crate) mod node_card;
 mod node_layout;
 mod node_search;
