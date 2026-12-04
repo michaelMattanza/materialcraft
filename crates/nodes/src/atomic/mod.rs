@@ -6,6 +6,7 @@ mod channels_shuffle;
 mod curve;
 mod directional_blur;
 mod directional_warp;
+mod motion_blur;
 mod distance;
 mod dot;
 mod emboss;
